@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+
+<mapper namespace="com.medilogitech.be.mapper.SequenceMapper">
+
+	
+		<select id="selectForUpdate"
+		        parameterType="String"
+		        resultType="SequenceDto">
+		
+		    SELECT
+		        seq_name,
+		        prefix,
+		        next_val
+		    FROM tb_sequence
+		    WHERE seq_name = #{seqName}
+		    FOR UPDATE
+		
+		</select>
+
+	
+	    <update id="increaseSequence">
+
+		    UPDATE tb_sequence
+		       SET next_val = next_val + 1
+		     WHERE seq_name = #{seqName}
+		
+		</update>
+	
+</mapper>

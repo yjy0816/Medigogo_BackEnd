@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+
+<mapper namespace="com.medilogitech.be.mapper.CommonCodeMapper">
+
+	
+	
+	<select id="list" resultType="GrpCodeDto">
+            SELECT code_cd,
+                   code_nm  
+              FROM aml.tb_code
+             WHERE  1=1	
+               
+               <if test="custNm != null and custNm != ''">
+		        AND code_nm LIKE CONCAT('%', #{codeNm}, '%')
+		       </if>
+	</select>
+	
+	<insert id="insertGrpCode">
+	    INSERT INTO aml.tb_code (
+           CODE_CD,
+		   CODE_NM,		  
+		   USE_YN,
+		   REG_ID,
+		   REG_DT		
+	) VALUES (		
+		   #{codeCd},
+		   #{codeNm},		  
+		   'Y',
+		   'system',
+		   now()		
+	       )
+    </insert> 
+
+	
+	<update id="updateGrpCode">	
+	UPDATE aml.tb_code 
+	   SET CODE_CD = #{codeCd},
+		   CODE_NM = #{codeNm},		  
+		   MOD_ID  = 'system',
+		   MOD_DT  = now()
+	 WHERE CODE_CD = #{codeCd} 
+	</update>
+	
+	
+	<delete id="deleteGrpCode">
+	 DELETE FROM aml.tb_code
+	 WHERE CODE_CD = #{codeCd}
+	</delete>
+	
+	
+	
+	
+	<select id="listDetail" resultType="DetailCodeDto">
+            SELECT code_cd,
+                   detail_cd,
+                   detail_nm  
+              FROM aml.tb_code_detail	
+              WHERE  code_cd =#{codeCd}
+	</select>
+	
+	
+	
+	<insert id="insertDetailCode">
+	    INSERT INTO aml.tb_code_detail (
+           CODE_CD,
+           DETAIL_CD,
+           DETAIL_NM,	  
+		   USE_YN,
+		   REG_ID,
+		   REG_DT		
+	       ) VALUES (		
+		   #{codeCd},
+		   #{detailCd},
+		   #{detailNm},	  
+		   'Y',
+		   'system',
+		   now()		
+	       )
+    </insert> 
+
+
+    <update id="updateDetailCode">	
+	UPDATE aml.tb_code_detail 
+	   SET DETAIL_CD = #{detailCd},
+		   DETAIL_NM = #{detailNm},		  
+		   MOD_ID    = 'system',
+		   MOD_DT    = now()
+	 WHERE CODE_CD   = #{codeCd} 
+	   AND DETAIL_CD = #{detailCd}
+	</update>
+	
+	
+	<delete id="deleteDetailCode">
+	 DELETE FROM aml.tb_code_detail
+	  WHERE CODE_CD   = #{codeCd} 
+	   AND DETAIL_CD = #{detailCd}
+	</delete>
+	
+</mapper>

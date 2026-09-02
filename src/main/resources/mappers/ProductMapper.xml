@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+
+<mapper namespace="com.medilogitech.be.mapper.ProductMapper">
+
+		
+	<select id="listProduct" resultType="ProductDto">
+      
+	    SELECT   CATEGORY_CD,
+	             PROD_CD, 
+				 PROD_NM, 
+				 PROD_SPEC, 
+				 UNIT_CD, 
+				 SAFE_STOCK, 
+				 LEAD_TIME_DAY,
+				 REMARK, 
+				 USE_YN 	         	    
+		  FROM tb_product
+		 WHERE  CATEGORY_CD  =#{categoryCd} 
+	</select>
+	
+	
+	<insert id="saveProduct">
+	    INSERT INTO aml.tb_product (
+			  
+			  CATEGORY_CD,   
+			  PROD_CD,
+			  PROD_NM, 
+			  PROD_SPEC, 
+			  UNIT_CD, 
+			  SAFE_STOCK, 
+			  LEAD_TIME_DAY, 
+			  REMARK, 
+			  USE_YN, 
+			  REG_ID, 
+			  REG_DT 
+			           	
+			) VALUES (		
+			
+			  #{categoryCd},   
+			  #{prodCd},
+			  #{prodNm}, 
+			  #{prodSpec}, 
+			  #{unitCd}, 
+			  #{safeStock}, 
+			  #{leadTimeDay}, 
+			  #{remark}, 
+			  #{useYn}, 
+			  'SYSTEM', 
+			  NOW() 
+					
+	       )
+    </insert> 
+	
+	
+		
+	<update id="updateProducts">
+	
+        UPDATE  aml.tb_product
+		   SET	PROD_NM    = #{prodNm},	
+				PROD_SPEC  = #{prodSpec},
+				UNIT_CD    = #{unitCd},
+				SAFE_STOCK = #{safeStock},
+				LEAD_TIME_DAY = #{leadTimeDay},
+				REMARK     = #{remark},
+				USE_YN     = #{useYn},
+				MOD_ID     = 'SYSTEM',
+				MOD_DT     = NOW()
+		WHERE
+			    PROD_CD=#{prodCd}   
+	
+	</update>
+	
+	
+	
+	
+	<delete id="deleteProducts">
+	   
+	   DELETE  FROM  aml.tb_product 
+	     WHERE  PROD_CD = #{prodCd} 
+	     
+	</delete>
+	
+	
+</mapper>

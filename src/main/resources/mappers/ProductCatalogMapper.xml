@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+
+<mapper namespace="com.medilogitech.be.mapper.ProductMapper">
+
+	
+	
+	<select id="listProductCategory" resultType="ProductCategoryDto">
+        WITH RECURSIVE category_tree AS (
+
+			    SELECT
+			        category_cd,
+			        parent_cd,
+			        category_nm,
+			        1 AS level
+			    FROM tb_product_category
+			    WHERE parent_cd = ''
+			    AND  IN_CUST_CD = #{custCd}
+			
+			    UNION ALL
+					   
+			    SELECT
+			        c.category_cd,
+			        c.parent_cd,
+			        c.category_nm,
+			        ct.level + 1
+			    FROM tb_product_category c
+			    INNER JOIN category_tree ct ON c.parent_cd = ct.category_cd
+			    WHERE c.IN_CUST_CD = #{custCd}
+			)
+			
+			SELECT
+			    category_cd,
+			    parent_cd,
+			    category_nm,
+			    level
+			FROM category_tree
+			ORDER BY category_cd
+		    
+	</select>
+	
+	<insert id="insertProductCategory">
+	    INSERT INTO aml.tb_product_category
+	       (
+			  category_cd,
+			  IN_CUST_CD,
+			  category_nm,
+			  parent_cd,
+			  use_yn
+		
+			) VALUES (	
+				
+			 #{categoryCd},
+			 #{inCustCd},
+			 #{categoryNm},
+			 #{parentCd},
+			 'Y'					
+	       )
+    </insert> 
+
+
+	<update id="updateProductCategory">
+	   UPDATE  aml.tb_product_category
+	      SET  category_nm = #{categoryNm}
+	    WHERE  category_cd = #{categoryCd}
+	</update>
+	
+	<delete id="deleteProductCategory">
+	   DELETE 
+	     FROM aml.tb_product_category
+	     WHERE  category_cd = #{categoryCd}
+	</delete>
+	
+	
+</mapper>

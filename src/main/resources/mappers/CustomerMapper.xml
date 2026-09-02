@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+
+<mapper namespace="com.medilogitech.be.mapper.CustomerMapper">
+
+	
+	
+	<select id="listCustomer" resultType="CustomerDto">
+        SELECT    cust_cd,
+                  cust_nm,
+				  address,
+				  business_number,
+				  business_type,
+				  business_item,
+				  email,
+				  ceo_contact,
+				  ceo_name,
+				  manager_contact,
+				  manager_name,
+				  customer_Category,
+				  customer_type,
+				  progress_status
+          FROM    aml.tb_customer
+         WHERE	  1=1 
+         
+            <if test="custNm != null and custNm != ''">
+		        AND cust_nm LIKE CONCAT('%', #{custNm}, '%')
+		    </if>
+
+		    <if test="customerType != null and customerType != ''">
+		        AND customer_type = #{customerType}
+		    </if>
+		    
+	</select>
+	
+	
+	<select id="selectList" resultType="CustomerDto">
+        SELECT    cust_cd,
+                  cust_nm				  
+          FROM    aml.tb_customer
+         WHERE	  1=1 
+         
+		    <if test="customerType != null and customerType != ''">
+		        AND customer_type = #{customerType}
+		    </if>
+		    
+		    <if test="custCd != null and custCd != ''">
+		        AND cust_cd = #{custCd}
+		    </if>
+		    
+	</select>
+	
+	
+	<insert id="saveCustomer">
+	    INSERT INTO aml.tb_customer (
+			      cust_cd,		          	   
+				  cust_nm,
+				  address,
+				  business_number,
+				  business_type,
+				  business_item,
+				  email,
+				  ceo_name,
+				  ceo_contact,				  
+				  manager_name,
+				  manager_contact,
+				  customer_Category,
+				  customer_type,
+				  progress_status,
+				  create_id,
+				  create_date
+				 
+          	
+			) VALUES (		
+				#{custCd},		 
+			    #{custNm},
+			    #{address},
+			    #{businessNumber},
+			    #{businessType},
+			    #{businessItem},
+			    #{email},
+			    #{ceoName},
+			    #{ceoContact},
+			    #{managerName},
+			    #{managerContact},
+			    #{customerCategory},
+			    #{customerType},
+			    #{progressStatus},	  		  
+			    'system',
+			    now()		
+	       )
+    </insert> 
+
+	<update id="updateCustomer">
+	   UPDATE  aml.tb_customer
+	      SET  cust_nm = #{custNm},
+			   address = #{address},
+			   business_number = #{businessNumber},
+			   business_type = #{businessType},
+			   business_item = #{businessItem},
+			   email = #{email},			   
+			   ceo_name = #{ceoName},
+			   ceo_contact = #{ceoContact},			   
+			   manager_name = #{managerName},
+			   manager_contact = #{managerContact},			   
+			   customer_Category = #{customerCategory},
+			   customer_type = #{customerType},
+			   progress_status = #{progressStatus},
+			   update_id = 'system',
+			   update_date =now()
+	    WHERE  cust_cd = #{custCd} 
+	</update>
+	
+	<delete id="deleteCustomer">
+	   DELETE 
+	     FROM aml.tb_customer
+	    WHERE cust_cd = #{custCd}  
+	</delete>
+	
+	
+</mapper>
